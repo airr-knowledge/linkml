@@ -506,3 +506,14 @@ def cli(
 
 if __name__ == "__main__":
     cli()
+
+
+# Some commands
+# Go inside linkml and run these commands.
+# uv run linkml generate sqltables test_schema.yaml
+# uv run linkml --help
+
+#Install uv command
+# curl -LsSf https://astral.sh/uv/install.sh | sh
+#try
+# which uv
