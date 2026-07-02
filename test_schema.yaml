@@ -1,0 +1,13 @@
+id: test_schema
+name: test_schema
+
+classes:
+  PersonRecord:
+    attributes:
+      fullName:
+        range: string
+
+  GeneExpression:
+    attributes:
+      sampleId:
+        range: string
