@@ -200,8 +200,10 @@ class SQLTableGenerator(Generator):
         def sql_name(n: str) -> str:
             if not naming_policy or naming_policy == SqlNamingPolicy.preserve:
                 return n
+            # These functions do not work!!!!! -_-
             if naming_policy == SqlNamingPolicy.underscore:
-                return underscore(n)
+                fallback_snaked = re.sub(r'(?<!^)(?=[A-Z])', '_', n).lower() #Added by Tanzira
+                return underscore(fallback_snaked)
             if naming_policy == SqlNamingPolicy.camelcase:
                 return camelcase(n)
             msg = f"Unknown: {naming_policy}"
@@ -497,7 +499,7 @@ def cli(
     gen = SQLTableGenerator(yamlfile, use_foreign_keys=use_foreign_keys, **args)
     if dialect:
         gen.dialect = dialect
-    print(gen.generate_ddl())
+    print(gen.generate_ddl(naming_policy=SqlNamingPolicy.underscore))
     if sqla_file is not None:
         raise NotImplementedError("SQLAGen not implemented")
 
